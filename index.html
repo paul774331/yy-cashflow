@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>個人現金流自評清單｜理財閨蜜媛媛</title>
+<meta name="description" content="存不到錢？用 3 分鐘找出你卡在哪一關：5 題快速自評、三大卡點檢查、發薪日分流表。">
+<meta property="og:title" content="個人現金流自評清單｜理財閨蜜媛媛">
+<meta property="og:description" content="很努力省，為什麼還是存不到錢？3 分鐘找出你的現金流卡點。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EEE4;--paper:#FFFDF8;--ink:#2A1F1A;--mute:#6E5E52;--red:#A3242B;--line:#E2D7C6;--soft:#F7E9E4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,44px)}
+h2{font-size:clamp(24px,6vw,30px)}
+h3{font-size:20px}
+p{margin:0}
+.hero{padding:56px 0 40px;text-align:center}
+.kicker{display:inline-block;font-size:14px;letter-spacing:.08em;color:var(--red);font-weight:700;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .sub{margin:18px auto 0;color:var(--mute);max-width:30em}
+.rule{width:64px;height:3px;background:var(--ink);margin:24px auto}
+.steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.steps span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 17px "Noto Sans TC",sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,input:focus-visible,label.opt:focus-within{outline:3px solid #D9A441;outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 22px;margin:0 0 22px}
+.num{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--red);font-size:15px;margin-bottom:6px;display:block}
+.hint{color:var(--mute);font-size:15px;margin-top:6px}
+.list{display:grid;gap:10px;margin-top:20px}
+label.opt{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;transition:border-color .2s,background .2s}
+label.opt input{appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:6px;margin:2px 0 0;display:grid;place-items:center;background:#fff}
+label.opt input:checked{background:var(--red);border-color:var(--red)}
+label.opt input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+label.opt:has(input:checked){border-color:var(--red);background:var(--soft)}
+.result{margin-top:20px;padding:18px;border-radius:12px;background:var(--bg);border-left:0}
+.result b{font-family:"Noto Serif TC",serif;font-size:20px;display:block;margin-bottom:4px}
+.score{font-family:"Noto Serif TC",serif;font-weight:900;font-size:44px;color:var(--red);line-height:1}
+.group{margin-top:22px}
+.group h3{display:flex;align-items:baseline;gap:10px}
+.group h3 small{font:500 14px "Noto Sans TC",sans-serif;color:var(--mute)}
+.bars{display:grid;gap:12px;margin-top:22px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:15px}
+.track{height:14px;background:var(--bg);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--ink);border-radius:99px;transition:width .5s ease}
+.fill.top{background:var(--red)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.alloc{display:grid;gap:12px;margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px 110px;gap:10px;align-items:center}
+.row .name b{display:block}
+.row .name span{font-size:13px;color:var(--mute)}
+.pct{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:0 10px}
+.pct input,.income input{width:100%;border:0;background:transparent;font:500 16px "Noto Sans TC",sans-serif;padding:10px 0;color:var(--ink);text-align:right}
+.pct input:focus,.income input:focus{outline:none}
+.amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.income{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:0 14px;margin-top:18px}
+.income span{white-space:nowrap;color:var(--mute);font-size:15px}
+.total{margin-top:14px;font-size:15px;text-align:right}
+.total.bad{color:var(--red);font-weight:700}
+.stack{display:flex;height:22px;border-radius:99px;overflow:hidden;margin-top:16px;background:var(--bg)}
+.stack i{display:block;height:100%;transition:width .4s}
+.summary{background:var(--ink);color:#F3EEE4;border:0}
+.summary h2{color:#fff}
+.summary .hint{color:#D8CBBE}
+.summary ul{margin:16px 0 0;padding-left:1.2em}
+.summary li{margin:6px 0}
+.cta{display:grid;gap:12px;margin-top:24px}
+.cta .btn.ghost{color:#F3EEE4;border-color:#F3EEE4}
+.toast{min-height:1.5em;font-size:14px;color:#F3C9C4;text-align:center}
+footer{padding:20px 0 48px;font-size:13px;color:var(--mute);text-align:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill,.stack i{transition:none}}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr) 84px}.row .amt{grid-column:1/-1;text-align:left;font-size:14px;color:var(--mute);font-weight:500}}
+@media print{body{background:#fff}.btn,.cta,.toast,.steps{display:none!important}.card{break-inside:avoid;border-color:#ccc}.summary{background:#fff;color:#000}.summary h2{color:#000}}
+</style>
+</head>
+<body>
+<header class="wrap hero">
+  <span class="kicker">理財閨蜜媛媛・個人現金流自評清單</span>
+  <h1>很努力省，<br>為什麼還是<em>存不到錢？</em></h1>
+  <p class="sub">花 3 分鐘，找出你的錢卡在哪一關。<br>不用填金額也能做完，結果只存在你自己的手機裡。</p>
+  <div class="rule"></div>
+  <div class="steps"><span>1 快速自評</span><span>2 三大卡點</span><span>3 發薪日分流表</span><span>4 你的結果</span></div>
+  <p style="margin-top:28px"><a class="btn" href="#s1">開始自評</a></p>
+</header>
+
+<main class="wrap">
+  <section class="card" id="s1">
+    <span class="num">STEP 1</span>
+    <h2>快速自評：你中了幾項？</h2>
+    <p class="hint">憑直覺勾就好，符合的才勾。</p>
+    <div class="list" id="quick"></div>
+    <div class="result" id="quickResult"></div>
+  </section>
+
+  <section class="card" id="s2">
+    <span class="num">STEP 2</span>
+    <h2>三大卡點檢查</h2>
+    <p class="hint">錢留不住，通常卡在這三件事。勾得越多，代表那一關越需要先處理。</p>
+    <div id="groups"></div>
+    <div class="bars" id="bars" aria-label="三大卡點分數"></div>
+    <div class="result" id="groupResult"></div>
+  </section>
+
+  <section class="card" id="s3">
+    <span class="num">STEP 3</span>
+    <h2>發薪日分流表</h2>
+    <p class="hint">發薪那天，先把錢分好再花。比例都可以自己改，預設值只是範例，不是標準答案。</p>
+    <label class="income"><span>每月實拿</span><input id="income" type="number" inputmode="numeric" min="0" step="100" placeholder="可不填，例如 35000"><span>元</span></label>
+    <div class="stack" id="stack" aria-hidden="true"></div>
+    <div class="alloc" id="alloc"></div>
+    <p class="total" id="total"></p>
+  </section>
+
+  <section class="card summary" id="s4">
+    <span class="num" style="color:#E8A39D">STEP 4</span>
+    <h2>你的現金流小結</h2>
+    <ul id="sumList"></ul>
+    <p class="hint" style="margin-top:16px">想知道自己的錢該怎麼分、從哪一步開始最有感？把結果傳給媛媛，我陪你一起盤點。</p>
+    <div class="cta">
+      <a class="btn" id="dm" href="https://ig.me/m/cho___77" target="_blank" rel="noopener">私訊媛媛，一起盤點</a>
+      <button class="btn ghost" type="button" id="copy">複製我的結果，貼到私訊</button>
+      <button class="btn ghost" type="button" id="print">存成 PDF／列印</button>
+      <button class="btn ghost" type="button" id="reset">清除重做</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>＊內容為理財觀念分享，非投資建議，請依個人狀況評估。</p>
+  <p>© 理財閨蜜媛媛 @cho___77</p>
+</footer>
+
+<script>
+{
+const QUICK=["月底才發現，錢不知道去哪了","沒有獨立的存錢帳戶","說不出這個月存了多少","存了又常常領出來","沒有想存到的具體目標"];
+const GROUPS=[
+ {key:"flow",name:"沒分流",desc:"錢都混在一起",tip:"先開一個「只進不出」的帳戶，發薪日把要存的錢移過去。",items:["薪水進來後，全部放在同一個帳戶","分不清哪些錢能花、哪些錢不能動","沒有另外準備緊急預備金"]},
+ {key:"goal",name:"沒目標",desc:"不知道為何而存",tip:"寫下一個具體目標和期限，例如「明年夏天的旅行基金」，存錢就有理由不動它。",items:["說不出自己在為了什麼存錢","想買東西時，常常就把存款領出來","存錢沒有設定期限或金額"]},
+ {key:"auto",name:"沒自動化",desc:"靠意志力在存",tip:"設定發薪日自動轉帳，金額先從做得到的開始，讓存錢不用每個月重新下決定。",items:["都是月底剩多少，才存多少","沒有設定發薪日自動轉帳","常常忘記或拖延存錢這件事"]}];
+const BUCKETS=[
+ {key:"live",name:"生活費",note:"房租、吃飯、交通、日常",pct:60,color:"#2A1F1A"},
+ {key:"save",name:"先存起來",note:"緊急預備金、目標存款",pct:20,color:"#A3242B"},
+ {key:"protect",name:"保障",note:"保費等風險準備",pct:10,color:"#B8875A"},
+ {key:"grow",name:"自我投資／享受",note:"學習、旅行、犒賞自己",pct:10,color:"#D8C3A5"}];
+const KEY="yy-cashflow-v1";
+let st={quick:[],groups:{},pct:{},income:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("zh-TW");
+
+$("quick").innerHTML=QUICK.map((t,i)=>`<label class="opt"><input type="checkbox" data-q="${i}"><span>${t}</span></label>`).join("");
+$("groups").innerHTML=GROUPS.map(g=>`<div class="group"><h3>${g.name}<small>${g.desc}</small></h3><div class="list">${g.items.map((t,i)=>`<label class="opt"><input type="checkbox" data-g="${g.key}" data-i="${i}"><span>${t}</span></label>`).join("")}</div></div>`).join("");
+$("alloc").innerHTML=BUCKETS.map(b=>`<div class="row"><div class="name"><b><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${b.color};margin-right:8px"></i>${b.name}</b><span>${b.note}</span></div><label class="pct"><input type="number" inputmode="numeric" min="0" max="100" data-b="${b.key}" aria-label="${b.name} 比例"><span>%</span></label><span class="amt" id="amt-${b.key}"></span></div>`).join("");
+
+document.querySelectorAll("[data-q]").forEach(el=>el.checked=st.quick.includes(+el.dataset.q));
+document.querySelectorAll("[data-g]").forEach(el=>el.checked=(st.groups[el.dataset.g]||[]).includes(+el.dataset.i));
+document.querySelectorAll("[data-b]").forEach(el=>el.value=st.pct[el.dataset.b]??BUCKETS.find(b=>b.key===el.dataset.b).pct);
+$("income").value=st.income||"";
+
+const quickLevel=n=>n<=1?["你的錢流大致順暢","繼續保持，可以進一步替存款設定目標，讓錢更有方向。"]:n<=3?["現金流有卡點，該盤點了","問題不在你不夠省，而是錢還沒有被好好安排。往下看看你卡在哪一關。"]:["錢正在悄悄溜走","別急著自責，先從一件事開始：發薪日先把一部分轉出去。往下找出最該先處理的卡點。"];
+const gScore=g=>(st.groups[g.key]||[]).length;
+const topGroup=()=>{const m=Math.max(...GROUPS.map(gScore));return m===0?null:GROUPS.filter(g=>gScore(g)===m)};
+const pctOf=k=>Math.max(0,+(st.pct[k]??BUCKETS.find(b=>b.key===k).pct)||0);
+
+function render(){
+  const n=st.quick.length,[t,d]=quickLevel(n);
+  $("quickResult").innerHTML=`<div style="display:flex;gap:16px;align-items:center"><span class="score">${n}<small style="font-size:18px">/5</small></span><div><b>${t}</b><p>${d}</p></div></div>`;
+  const top=topGroup(),max=3;
+  $("bars").innerHTML=GROUPS.map(g=>{const s=gScore(g);const hi=top&&top.includes(g);return `<div class="bar"><span>${g.name}</span><div class="track"><div class="fill${hi?" top":""}" style="width:${s/max*100}%"></div></div><span class="v">${s}/3</span></div>`}).join("");
+  $("groupResult").innerHTML=top?`<b>你最卡的是：${top.map(g=>g.name).join("、")}</b>${top.map(g=>`<p style="margin-top:6px">${g.tip}</p>`).join("")}`:`<b>三關都還沒勾</b><p>如果真的都沒有，恭喜你！也可以回頭再確認一次。</p>`;
+  const inc=Math.max(0,+st.income||0),sum=BUCKETS.reduce((a,b)=>a+pctOf(b.key),0);
+  BUCKETS.forEach(b=>{$("amt-"+b.key).textContent=inc?fmt(inc*pctOf(b.key)/100)+" 元":"—"});
+  $("stack").innerHTML=BUCKETS.map(b=>`<i style="width:${sum?pctOf(b.key)/Math.max(sum,100)*100:0}%;background:${b.color}"></i>`).join("");
+  const tot=$("total");tot.textContent=sum===100?"合計 100%，分好了！":`目前合計 ${sum}%，${sum>100?"超過":"還差"} ${Math.abs(100-sum)}%`;tot.className="total"+(sum===100?"":" bad");
+  const items=[`快速自評：中 ${n}／5 項（${t}）`,top?`最需要先處理的卡點：${top.map(g=>g.name).join("、")}`:"三大卡點：尚未勾選",`發薪日分流：${BUCKETS.map(b=>b.name+" "+pctOf(b.key)+"%").join("、")}${sum!==100?"（合計 "+sum+"%）":""}`];
+  if(inc)items.push(`每月實拿 ${fmt(inc)} 元：先存 ${fmt(inc*pctOf("save")/100)} 元`);
+  $("sumList").innerHTML=items.map(i=>`<li>${esc(i)}</li>`).join("");
+  render.text="【我的現金流自評結果】\n"+items.map(i=>"・"+i).join("\n")+"\n想請媛媛幫我一起盤點！";
+}
+document.addEventListener("change",e=>{const el=e.target;
+  if(el.dataset.q!==undefined){const i=+el.dataset.q;st.quick=el.checked?[...new Set([...st.quick,i])]:st.quick.filter(x=>x!==i)}
+  else if(el.dataset.g){const k=el.dataset.g,i=+el.dataset.i,a=st.groups[k]||[];st.groups[k]=el.checked?[...new Set([...a,i])]:a.filter(x=>x!==i)}
+  else return;save();render()});
+document.addEventListener("input",e=>{const el=e.target;
+  if(el.dataset.b){st.pct[el.dataset.b]=el.value===""?0:Math.min(100,Math.max(0,+el.value));}
+  else if(el.id==="income"){st.income=el.value}
+  else return;save();render()});
+const toast=m=>{$("toast").textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").textContent="",2500)};
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(render.text);toast("已複製，打開私訊貼上就可以了")}catch(e){toast("無法自動複製，請截圖這一區傳給媛媛")}});
+$("print").addEventListener("click",()=>{try{window.print()}catch(e){toast("請用瀏覽器的分享或列印功能存成 PDF")}});
+$("reset").addEventListener("click",()=>{st={quick:[],groups:{},pct:{},income:""};save();document.querySelectorAll("input[type=checkbox]").forEach(c=>c.checked=false);document.querySelectorAll("[data-b]").forEach(el=>el.value=BUCKETS.find(b=>b.key===el.dataset.b).pct);$("income").value="";render();toast("已清除");location.hash="#s1"});
+render();
+}
+</script>
+</body>
+</html>
